@@ -1973,3 +1973,43 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .nm-dd-card .ld-cover.cvA{position:relative !important;inset:auto}
 .nm-root .nm-dd-card .cvA .cvA-k{display:none !important}
 .nm-root .nm-dd-card .cvA .cvA-n{font-size:10.5cqw !important}
+
+/* ================= AZ: course cards, product-listing style ================= */
+.az-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:4px;background:#fff;box-sizing:border-box}
+.az-grid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;background:#F3EEF1;min-height:0}
+.az-n4 img{grid-column:span 3}
+.az-n5 img:nth-child(-n+3){grid-column:span 2}
+.az-n5 img:nth-child(n+4){grid-column:span 3}
+.az-card{min-width:0;scroll-snap-align:start}
+.az-link{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #E2DADF;border-radius:8px;text-decoration:none !important;overflow:hidden;transition:box-shadow .2s ease,border-color .2s ease}
+.az-link:hover{border-color:#CDB9C5;box-shadow:0 6px 18px rgba(42,13,32,.12)}
+.az-imgwrap{position:relative;display:block;padding:10px;background:#fff}
+.az-imgwrap .az-grid{aspect-ratio:1/1}
+.az-tag{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:0 0 6px 0;background:var(--lc-plum,#711850);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.az-body{display:flex;flex-direction:column;gap:6px;padding:4px 14px 14px;flex:1}
+.nm-root .az-title{font-size:16.5px;font-weight:600;line-height:1.3;color:var(--lc-plum,#711850);letter-spacing:0 !important}
+.az-link:hover .az-title{text-decoration:underline;text-underline-offset:3px}
+.az-line{font-size:13.5px;line-height:1.45;color:#3B2A34}
+.az-meta{font-size:12.5px;color:#6A5562}
+.az-inc{font-size:12.5px;line-height:1.45;color:#5A4652;padding-top:8px;border-top:1px solid #EEE7EB}
+.az-inc b{color:var(--lc-ink,#2A0D20);font-weight:600}
+.az-btn{margin-top:auto;display:flex;justify-content:center;align-items:center;min-height:42px;border-radius:999px;background:var(--lc-plum,#711850);color:#fff;font-size:13.5px;font-weight:600;transform:translateY(6px)}
+.az-link:hover .az-btn{background:#3E0B2B}
+/* courses page: rectangle product grid instead of the cover */
+.lc-sg-cover.az-cover{aspect-ratio:auto !important;background:#fff;padding:12px;border-radius:8px 8px 0 0 !important;border-bottom:1px solid #EEE7EB;margin-bottom:22px}
+.lc-sg-cover.az-cover .az-grid{aspect-ratio:2/1}
+.lc-sg-cover.az-cover .az-n4{grid-template-columns:repeat(4,1fr)}
+.lc-sg-cover.az-cover .az-n4 img{grid-column:span 1}
+.lc-sg-cover.az-cover .az-n5{grid-template-columns:repeat(5,1fr)}
+.lc-sg-cover.az-cover .az-n5 img{grid-column:span 1 !important}
+/* menu */
+.nm-dd-card .az-mini{display:grid !important;aspect-ratio:4/3;border-radius:8px;border:1px solid #EEE7EB;padding:4px;overflow:hidden;grid-template-rows:1fr 1fr}
+.nm-dd-card .az-mini img{aspect-ratio:auto !important;height:100% !important;width:100% !important;border-radius:4px !important;transform:none !important}
+@media (max-width:1100px){.nm-navlinks .nm-dd-card .az-mini{display:none !important}}
+@media (max-width:760px){
+  .ld-crs-track{grid-auto-columns:78% !important}
+  .lc-sg-cover.az-cover{margin:-22px -20px 18px}
+  .lc-sg-cover.az-cover .az-grid{aspect-ratio:auto;grid-auto-rows:auto}
+  .lc-sg-cover.az-cover .az-grid img{aspect-ratio:3/4;height:auto}
+  @media (hover:none){.az-link:active{transform:scale(.99)}}
+}
