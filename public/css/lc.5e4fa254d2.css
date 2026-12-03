@@ -2150,7 +2150,8 @@ a.lc-meth-tab{text-decoration:none !important;color:inherit}
   /* header bar: light frosted material, safe-area aware */
   html body .nm-nav{background:rgba(255,255,255,.72) !important;-webkit-backdrop-filter:blur(20px) saturate(170%) !important;backdrop-filter:blur(20px) saturate(170%) !important;border:1px solid rgba(255,255,255,.7) !important;box-shadow:0 1px 0 rgba(42,13,32,.04),0 10px 30px -22px rgba(62,11,43,.45) !important}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body .nm-nav{background:#FCF8FA !important}}
-  html body .nm-header{padding-top:max(8px,env(safe-area-inset-top)) !important}
+  html body .nm-root .nm-header{top:0 !important;padding-top:calc(env(safe-area-inset-top,0px) + 8px) !important;padding-bottom:8px !important;background:linear-gradient(180deg,rgba(243,235,240,.97) 0%,rgba(243,235,240,.9) 70%,rgba(243,235,240,0) 100%) !important;transition:transform .32s cubic-bezier(.2,.8,.2,1);will-change:transform}
+  html.nv-hide body .nm-root .nm-header{transform:translateY(-110%)}
   html body .nm-nav [data-menu-toggle]{transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s ease}
   html body .nm-nav [data-menu-toggle]:active{transform:scale(.94)}
   /* the panel: a scrollable sheet that never scrolls the page behind it */

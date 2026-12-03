@@ -190,3 +190,12 @@
     else if(!open&&h.classList.contains('nv-open')){ h.classList.remove('nv-open'); window.scrollTo(0,y); if(document.activeElement===document.body) t.focus({preventScroll:true}); } }).observe(t,{attributes:true,attributeFilter:['aria-expanded']});
   window.addEventListener('popstate',function(){ if(t.getAttribute('aria-expanded')==='true') t.click(); });
  } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); })();
+
+/* nvHide: on phones/tablets, hide the header while scrolling down, show it when scrolling up */
+(function(){ var mq=window.matchMedia('(max-width:1100px)'), last=window.scrollY, tick=false, h=document.documentElement;
+  function upd(){ tick=false; var y=window.scrollY, d=y-last;
+    if(!mq.matches||h.classList.contains('nv-open')||y<80){ h.classList.remove('nv-hide'); last=y; return; }
+    if(d>6){ h.classList.add('nv-hide'); last=y; } else if(d<-6){ h.classList.remove('nv-hide'); last=y; } }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  document.addEventListener('focusin',function(e){ if(e.target.closest&&e.target.closest('.nm-header')) h.classList.remove('nv-hide'); });
+})();
