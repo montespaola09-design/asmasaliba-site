@@ -1843,7 +1843,7 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .ld-copy{max-width:min(620px,54%);position:relative;z-index:1}
 .ld-promo{position:relative;z-index:1;margin:0 20px 20px 0}
 .ld-pr-ctl{background:#fff;border-radius:999px;padding:4px;box-shadow:0 10px 24px -14px rgba(30,4,20,.5)}
-.ld-pr-arw{background:transparent !important;color:var(--ld-plum) !important;width:40px;height:40px}
+.ld-pr-arw{background:transparent !important;color:var(--ld-plum) !important;width:44px;height:44px}
 .ld-pr-arw:hover{background:var(--ld-tint) !important}
 .ld-dots i{background:#D9C2D0 !important}
 .ld-dots i.is-on{background:var(--ld-plum) !important}
@@ -1859,3 +1859,17 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .nm-root .ld-title{font-size:clamp(50px,5.2vw,80px)}
 @media (min-width:761px) and (max-width:1100px){.ld-photos{height:clamp(360px,46vw,480px) !important}}
 @media (prefers-reduced-motion:reduce){.ld-ph{transition:none !important}}
+
+/* ================= LD3: course cover art ================= */
+.ld-crs-media{background:none !important;overflow:hidden;aspect-ratio:4/3 !important}
+.ld-crs-media .ld-cover{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .6s var(--ld-ease)}
+.ld-crs-link:hover .ld-cover{transform:scale(1.04)}
+.ld-crs-media .ld-chips{z-index:1}
+.ld-pr-media .ld-cover{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){.ld-crs-media .ld-cover{transition:none}}
+.lc-sg-cover{display:block;position:relative;margin:-36px -36px 24px;aspect-ratio:5/3;overflow:hidden;border-radius:28px 28px 0 0}
+.lc-sg-cover .ld-cover{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nm-dd-card .ld-cover{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:16px;transition:transform .35s ease}
+.nm-dd-card:hover .ld-cover{transform:scale(1.03)}
+@media (max-width:1100px){.nm-navlinks .nm-dd-card .ld-cover{display:none !important}}
+@media (max-width:760px){.lc-sg-cover{margin:-22px -20px 18px;aspect-ratio:5/3}}
