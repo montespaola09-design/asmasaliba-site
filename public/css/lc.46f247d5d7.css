@@ -1873,3 +1873,55 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .nm-dd-card:hover .ld-cover{transform:scale(1.03)}
 @media (max-width:1100px){.nm-navlinks .nm-dd-card .ld-cover{display:none !important}}
 @media (max-width:760px){.lc-sg-cover{margin:-22px -20px 18px;aspect-ratio:5/3}}
+
+/* ================= LA: light & airy banner ================= */
+.la-in{position:relative;border-radius:32px;background:#FBF5F8;border:1px solid #EEDFE8;padding:22px 40px 48px;box-sizing:border-box;color:var(--ld-ink);box-shadow:0 30px 60px -50px rgba(62,11,43,.35)}
+.la-top{display:flex;align-items:center;gap:24px}
+.la-logo img{height:40px;width:auto;display:block}
+.la-nav{flex:1;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.la-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:999px;color:#5E4A57 !important;text-decoration:none !important;font-size:14px;font-weight:500;transition:background-color .2s ease,color .2s ease}
+.la-nav a:hover,.la-nav a:focus-visible{background:#F2E4EC;color:var(--ld-plum) !important}
+.la-act{display:flex;align-items:center;gap:8px}
+.la-round{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#F2E4EC;color:var(--ld-plum) !important;transition:background-color .2s ease,color .2s ease}
+.la-round:hover{background:var(--ld-plum);color:#fff !important}
+.la-tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ld-plum);color:#fff !important;text-decoration:none !important;font-size:13.5px;font-weight:600;white-space:nowrap}
+.la-tel:hover{background:var(--ld-deep)}
+.la-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;margin-top:40px}
+.la-kicker{margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ld-plum)}
+.nm-root .la-title{margin:0;font-family:var(--lc-serif);font-weight:500;font-size:clamp(52px,5.6vw,86px);line-height:1;letter-spacing:-.01em;color:var(--ld-ink)}
+.nm-root .la-title em{font-style:italic;color:var(--ld-plum)}
+.la-sub{margin:22px 0 0;max-width:470px;font-size:17px;line-height:1.6;color:var(--ld-body)}
+.la-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none !important;font-size:14px;font-weight:700;transition:background-color .2s ease,color .2s ease,transform .25s var(--ld-ease)}
+.la-btn-p{background:var(--ld-plum);color:#fff !important}
+.la-btn-p:hover{background:var(--ld-deep);transform:translateY(-2px)}
+.la-btn-s{background:#fff;color:var(--ld-plum) !important;border:1px solid #E6D3DE}
+.la-btn-s:hover{background:#F2E4EC}
+.la-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}
+.la-card{margin:0;border-radius:24px;overflow:hidden;background:#EADDE4;aspect-ratio:3/5}
+.la-card img{width:100%;height:100%;object-fit:cover;display:block}
+.la-c1 img{object-position:45% 15%}
+.la-c2{transform:translateY(-28px)}
+.la-c2 img{object-position:50% 14%}
+.la-c3 img{object-position:50% 14%}
+@media (max-width:1240px) and (min-width:1101px){.la-nav a{padding:0 8px;font-size:13.5px}.la-tel{display:none}}
+@media (max-width:1100px){
+  .la-top{display:none}
+  .la-in{padding:30px 28px 32px}
+  .la-body{grid-template-columns:1fr;margin-top:0;gap:30px}
+  .la-c2{transform:translateY(-18px)}
+  .la-cards{padding-top:18px}
+}
+@media (max-width:760px){
+  .ld-hero{margin:0 -4px 6px}
+  .la-in{padding:24px 18px 22px;border-radius:26px}
+  .la-kicker{font-size:11px;letter-spacing:.12em;margin-bottom:14px}
+  .nm-root .la-title{font-size:clamp(40px,11.4vw,52px)}
+  .la-sub{font-size:15.5px;margin-top:14px}
+  .la-ctas{flex-direction:column;margin-top:22px}
+  .la-btn{width:100%;box-sizing:border-box}
+  .la-cards{gap:8px;padding-top:14px}
+  .la-card{border-radius:18px}
+  .la-c2{transform:translateY(-14px)}
+  @media (hover:none){.la-btn:active{transform:scale(.97)}}
+}
