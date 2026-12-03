@@ -141,7 +141,7 @@
     }
     /* photo crossfade */
     var ph=[].slice.call(hero.querySelectorAll('[data-ld-ph]')), pi=0;
-    if(ph.length>1&&!reduce){ setInterval(function(){ if(document.hidden) return; ph[pi].classList.remove('is-on'); pi=(pi+1)%ph.length; ph[pi].classList.add('is-on'); },6000); }
+    if(ph.length>1&&!reduce){ setInterval(function(){ if(document.hidden) return; var a=ph[pi]; pi=(pi+1)%ph.length; var n=ph[pi]; n.style.transition='none'; n.classList.remove('is-out'); void n.offsetWidth; n.style.transition=''; a.classList.remove('is-on'); a.classList.add('is-out'); n.classList.add('is-on'); },6000); }
     /* highlights card */
     var box=hero.querySelector('[data-ld-promo]');
     if(box){

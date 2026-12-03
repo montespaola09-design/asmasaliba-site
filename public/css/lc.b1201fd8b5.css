@@ -1830,3 +1830,32 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
   .ld-pr.is-on{animation:none}
   .ld-svc-row,.ld-crs-link,.ld-cta,.nm-root:has(.ld-hero) > .nm-header{transition:none}
 }
+
+/* ================= LD2: banner without fades ================= */
+.ld-hero-in{background:#4E1239 !important}
+.ld-hero-in::after,.ld-ghost{display:none !important}
+.ld-photos{inset:170px 40px 36px auto !important;width:min(40%,560px) !important;height:auto !important;border-radius:24px;overflow:hidden;z-index:0 !important;background:#958C85}
+.ld-ph{opacity:1 !important;transform:translateX(100%);transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.ld-pr.is-on{animation:none !important}
+.ld-ph.is-on{transform:none}
+.ld-ph.is-out{transform:translateX(-100%)}
+.ld-ph img{-webkit-mask-image:none !important;mask-image:none !important;object-position:50% 15%}
+.ld-copy{max-width:min(620px,54%);position:relative;z-index:1}
+.ld-promo{position:relative;z-index:1;margin:0 20px 20px 0}
+.ld-pr-ctl{background:#fff;border-radius:999px;padding:4px;box-shadow:0 10px 24px -14px rgba(30,4,20,.5)}
+.ld-pr-arw{background:transparent !important;color:var(--ld-plum) !important;width:40px;height:40px}
+.ld-pr-arw:hover{background:var(--ld-tint) !important}
+.ld-dots i{background:#D9C2D0 !important}
+.ld-dots i.is-on{background:var(--ld-plum) !important}
+@media (max-width:1100px){
+  .ld-photos{position:relative !important;inset:auto !important;width:auto !important;margin:12px 12px 0;height:clamp(380px,62vw,560px) !important;border-radius:22px;grid-row:1}
+  .ld-copy{max-width:none;margin-top:0 !important;padding:26px 28px 0 !important}
+  .ld-promo{margin:0}
+}
+@media (max-width:760px){
+  .ld-photos{margin:8px 8px 0;height:min(440px,108vw) !important;border-radius:20px}
+  .ld-copy{padding:22px 20px 0 !important}
+}
+.nm-root .ld-title{font-size:clamp(50px,5.2vw,80px)}
+@media (min-width:761px) and (max-width:1100px){.ld-photos{height:clamp(360px,46vw,480px) !important}}
+@media (prefers-reduced-motion:reduce){.ld-ph{transition:none !important}}
