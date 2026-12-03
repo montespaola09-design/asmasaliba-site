@@ -1,0 +1,200 @@
+/* ===================================================================
+   LIQUID GLASS LAYER — shared tokens + components (both pages)
+   Real blur is reserved for chrome and controls; content surfaces are
+   lighter translucent glass (blurred only on large screens). Text and
+   icons are never made transparent: only backgrounds are.
+   =================================================================== */
+.nm-root{
+  /* glass material tokens */
+  --g-tint-1:rgba(255,255,255,.58);      /* primary panels */
+  --g-tint-2:rgba(255,255,255,.42);      /* nested / quiet surfaces */
+  --g-tint-chrome:rgba(255,255,255,.60); /* header, menus */
+  --g-tint-field:rgba(255,255,255,.66);
+  --g-edge:rgba(255,255,255,.78);        /* luminous rim */
+  --g-edge-soft:rgba(255,255,255,.55);
+  --g-hi:inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(113,24,80,.06);
+  --g-blur:blur(18px) saturate(165%);
+  --g-blur-chrome:blur(24px) saturate(180%);
+  --g-blur-ctl:blur(12px) saturate(160%);
+  --g-drop-1:0 1px 2px rgba(62,11,43,.06), 0 10px 26px -14px rgba(62,11,43,.30);
+  --g-drop-2:0 2px 6px rgba(62,11,43,.05), 0 24px 52px -26px rgba(62,11,43,.38);
+  --g-ring:0 0 0 4px rgba(113,24,80,.16);
+  --g-ease:cubic-bezier(.22,1,.36,1);
+  /* existing tokens re-pointed to glass, so every component follows */
+  --nm-bg:#F5EFF3;
+  --nm-surface:var(--g-tint-1);
+  --surface-hi:rgba(255,255,255,.74);
+  --nm-sunk:rgba(255,255,255,.36);
+  --nm-brand-tint:rgba(242,228,236,.72);
+  --nm-raise-1:var(--g-hi), var(--g-drop-1);
+  --nm-raise-2:var(--g-hi), var(--g-drop-2);
+  --nm-raise-3:var(--g-hi), 0 2px 6px rgba(62,11,43,.06), 0 30px 60px -28px rgba(62,11,43,.42);
+  --nm-inset:inset 0 1px 2px rgba(62,11,43,.10), inset 0 0 0 1px rgba(255,255,255,.35);
+  --nm-inset-deep:inset 0 2px 4px rgba(62,11,43,.12);
+  isolation:isolate;
+  background:var(--nm-bg);
+}
+/* ambient light: soft brand colour fields behind the glass (no blur cost) */
+.nm-root::before{
+  content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42vmax 34vmax at 6% 8%, rgba(196,108,160,.30), transparent 70%),
+    radial-gradient(40vmax 32vmax at 96% 14%, rgba(243,201,224,.75), transparent 70%),
+    radial-gradient(46vmax 38vmax at 84% 88%, rgba(113,24,80,.17), transparent 70%),
+    radial-gradient(38vmax 30vmax at 10% 82%, rgba(214,192,232,.42), transparent 70%),
+    radial-gradient(30vmax 24vmax at 50% 50%, rgba(255,255,255,.55), transparent 70%);
+}
+
+/* ---------- chrome: header capsule + mobile menu (real blur) ---------- */
+.nm-header{background:transparent !important}
+.nm-nav,.nm-nav.nm-card-sm{
+  background:var(--g-tint-chrome) !important;
+  -webkit-backdrop-filter:var(--g-blur-chrome);backdrop-filter:var(--g-blur-chrome);
+  border:1px solid var(--g-edge) !important;border-radius:999px;
+  box-shadow:var(--g-hi), 0 8px 30px -14px rgba(62,11,43,.32) !important;
+}
+@media (max-width:860px){
+  .nm-nav,.nm-nav.nm-card-sm{border-radius:22px}
+  .nm-nav .nm-navlinks{border-top-color:rgba(113,24,80,.10)}
+  /* the open menu sits inside the blurred capsule, so it cannot blur the page itself:
+     a near-opaque frosted fill keeps every link readable over the hero */
+  .nm-nav:has(.nm-navlinks.is-open){-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:rgba(252,248,250,.96) !important}
+  .nm-nav .nm-navlinks.is-open{background:#FAF5F8 !important;background-image:linear-gradient(180deg,#FFFFFF,#F7F0F4) !important;border:1px solid var(--g-edge);box-shadow:var(--g-hi), 0 18px 40px -18px rgba(62,11,43,.45)}
+}
+.nm-navlink{transition:background-color 180ms var(--g-ease),color 180ms var(--g-ease)}
+.nm-navlink:hover{background:rgba(255,255,255,.55)}
+.nm-navlink[aria-current="location"],.nm-navlink[aria-current="page"]{background:rgba(255,255,255,.78);box-shadow:var(--g-hi), 0 2px 8px -4px rgba(62,11,43,.25)}
+
+/* ---------- content glass: panels and cards ---------- */
+.nm-card,.nm-card-sm,.nm-fw-card,.nm-found,.nm-tile,.nm-acc,.nm-pr-feat,.nm-pr-card,.nm-ya-feat,
+.nm-pc,.ax-facts,.ax-spk,.ax-cta,.nm-lw{
+  background-color:var(--g-tint-1) !important;
+  border:1px solid var(--g-edge) !important;
+  box-shadow:var(--g-hi), var(--g-drop-2);
+}
+.nm-tile,.nm-acc,.nm-card-sm,.ax-spk{box-shadow:var(--g-hi), var(--g-drop-1)}
+/* blur only where it is cheap and visible: large screens with a pointer */
+@media (min-width:861px) and (hover:hover){
+  .nm-card,.nm-fw-card,.nm-found,.nm-pr-feat,.nm-pr-card,.nm-ya-feat,.nm-pc,.ax-facts,.ax-cta,.nm-tile,.nm-acc{
+    -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  }
+}
+/* nested surfaces: lighter tint, never a second blur */
+:is(.nm-card,.nm-fw-card,.nm-found,.nm-pr-feat,.nm-pr-card,.nm-ya-feat,.nm-pc,.ax-cta,.nm-nav) :is(.nm-card,.nm-card-sm,.nm-tile,.nm-acc,.nm-chip,.nm-tag,.nm-field){
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  background-color:var(--g-tint-2) !important;
+}
+/* interactive cards: gentle lift */
+a.nm-tile,a.nm-pr-card,a.nm-pr-feat{transition:transform 220ms var(--g-ease),box-shadow 220ms var(--g-ease),background-color 220ms var(--g-ease)}
+@media (hover:hover){
+  a.nm-tile:hover,a.nm-pr-card:hover,a.nm-pr-feat:hover{transform:translateY(-2px);background-color:rgba(255,255,255,.72) !important;box-shadow:var(--g-hi), 0 4px 10px rgba(62,11,43,.06), 0 30px 56px -26px rgba(62,11,43,.42)}
+}
+.nm-acc[open]{background-color:rgba(255,255,255,.7) !important}
+
+/* chips, tags, badges: light glass, no blur */
+.nm-chip,.nm-chipf,.nm-tag,.nm-hero-badge2{
+  background-color:rgba(255,255,255,.52) !important;border:1px solid var(--g-edge) !important;
+  box-shadow:var(--g-hi), 0 4px 12px -8px rgba(62,11,43,.28) !important;
+}
+.nm-chip[aria-pressed="true"],.nm-chip.is-on{background:rgba(113,24,80,.9) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important}
+
+/* ---------- plum surfaces: tinted glass rim and inner light ---------- */
+.nm-plum,.nm-mba-panel,.nm-ya-panel,.ax-watch,.nm-bk-panel.nm-onplum{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.12), var(--g-drop-2) !important;
+}
+
+/* ---------- buttons ---------- */
+.nm-btn{border-radius:999px !important;transition:transform 180ms var(--g-ease),box-shadow 200ms var(--g-ease),background-color 200ms var(--g-ease),color 200ms var(--g-ease)}
+.nm-btn:active{transform:translateY(0) scale(.97)}
+/* primary: brand-tinted glass, strongest emphasis */
+.nm-btn-primary{
+  background:linear-gradient(180deg, rgba(150,52,112,.92) 0%, rgba(113,24,80,.94) 52%, rgba(88,17,62,.96) 100%) !important;
+  color:#fff !important;border:1px solid rgba(255,255,255,.30) !important;
+  -webkit-backdrop-filter:var(--g-blur-ctl);backdrop-filter:var(--g-blur-ctl);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(0,0,0,.20), 0 12px 26px -12px rgba(113,24,80,.65) !important;
+}
+@media (hover:hover){.nm-btn-primary:hover{transform:translateY(-1px);background:linear-gradient(180deg, rgba(166,64,128,.94), rgba(124,28,88,.95) 52%, rgba(96,20,68,.97)) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.2), 0 16px 32px -12px rgba(113,24,80,.7) !important}}
+/* secondary: neutral frosted glass */
+.nm-btn-secondary,.ax-cta-btns .nm-btn-secondary{
+  background:rgba(255,255,255,.58) !important;color:var(--nm-brand) !important;
+  border:1px solid var(--g-edge) !important;
+  -webkit-backdrop-filter:var(--g-blur-ctl);backdrop-filter:var(--g-blur-ctl);
+  box-shadow:var(--g-hi), 0 8px 20px -12px rgba(62,11,43,.35) !important;
+}
+@media (hover:hover){.nm-btn-secondary:hover{transform:translateY(-1px);background:rgba(255,255,255,.82) !important}}
+/* on plum: bright glass for the main action, clear glass for the second */
+.nm-btn-onplum,.nm-mba-btn{background:rgba(255,255,255,.9) !important;color:var(--nm-brand) !important;border:1px solid rgba(255,255,255,.95) !important;box-shadow:inset 0 1px 0 #fff, 0 10px 24px -12px rgba(0,0,0,.5) !important}
+.nm-btn-ghostplum{background:rgba(255,255,255,.12) !important;color:#fff !important;border:1px solid rgba(255,255,255,.42) !important;-webkit-backdrop-filter:var(--g-blur-ctl);backdrop-filter:var(--g-blur-ctl);box-shadow:inset 0 1px 0 rgba(255,255,255,.25) !important}
+@media (hover:hover){.nm-btn-onplum:hover,.nm-mba-btn:hover{transform:translateY(-1px);background:#fff !important}.nm-btn-ghostplum:hover{transform:translateY(-1px);background:rgba(255,255,255,.22) !important}}
+/* icon buttons: compact glass circles */
+.nm-menu-btn,.nm-phc-btn,.ax-btn,.nm-swipe-btn,[data-scroll-btn]{
+  border-radius:999px !important;background:rgba(255,255,255,.6) !important;color:var(--nm-brand) !important;
+  border:1px solid var(--g-edge) !important;
+  -webkit-backdrop-filter:var(--g-blur-ctl);backdrop-filter:var(--g-blur-ctl);
+  box-shadow:var(--g-hi), 0 6px 16px -10px rgba(62,11,43,.4) !important;
+  transition:transform 180ms var(--g-ease),background-color 200ms var(--g-ease);
+}
+@media (hover:hover){.nm-menu-btn:hover,.nm-phc-btn:hover,.ax-btn:hover,[data-scroll-btn]:hover{background:rgba(255,255,255,.88) !important;color:var(--nm-brand) !important;transform:translateY(-1px)}}
+.nm-menu-btn:active,.nm-phc-btn:active,.ax-btn:active{transform:scale(.94)}
+/* focus: always visible, brand ring on light, white ring on plum */
+.nm-btn:focus-visible,.nm-menu-btn:focus-visible,.nm-phc-btn:focus-visible,.ax-btn:focus-visible,.nm-chip:focus-visible,a.nm-tile:focus-visible,.nm-navlink:focus-visible{outline:3px solid var(--nm-brand) !important;outline-offset:3px}
+:is(.nm-plum,.nm-onplum,.nm-mba-panel,.ax-watch,.ax-cover,.nm-ya-panel) :is(.nm-btn,a,button):focus-visible{outline-color:#fff !important}
+/* disabled and loading */
+.nm-btn:disabled,.nm-btn[aria-disabled="true"]{background:rgba(255,255,255,.45) !important;color:#7B6873 !important;border-color:var(--g-edge-soft) !important;box-shadow:none !important;cursor:not-allowed;transform:none !important}
+.nm-btn[aria-busy="true"]{cursor:progress;pointer-events:none}
+.nm-btn[aria-busy="true"]::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:g-spin .7s linear infinite}
+@keyframes g-spin{to{transform:rotate(360deg)}}
+
+/* ---------- form fields ---------- */
+.nm-field{background:var(--g-tint-field) !important;border:1px solid rgba(113,24,80,.26) !important;box-shadow:var(--nm-inset) !important;border-radius:14px !important;transition:border-color 180ms var(--g-ease),box-shadow 180ms var(--g-ease),background-color 180ms var(--g-ease)}
+.nm-field:hover{border-color:rgba(113,24,80,.42) !important}
+.nm-field:focus{background:rgba(255,255,255,.88) !important;border-color:var(--nm-brand) !important;box-shadow:var(--g-ring) !important;outline:none}
+.nm-field[aria-invalid="true"]{border-color:var(--nm-error) !important;box-shadow:0 0 0 4px rgba(163,22,46,.14) !important}
+
+/* ---------- floating labels on photos ---------- */
+.nm-sig,.nm-ph-photo figcaption,.nm-ya-photo figcaption,.nm-phc-slide figcaption,.ax-bento figcaption{
+  background:rgba(255,255,255,.72) !important;border:1px solid var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur-ctl);backdrop-filter:var(--g-blur-ctl);
+  box-shadow:var(--g-hi), 0 8px 18px -10px rgba(0,0,0,.35);
+}
+.ax-chip{background:rgba(62,11,43,.45) !important;border:1px solid rgba(255,255,255,.35) !important;-webkit-backdrop-filter:var(--g-blur-ctl);backdrop-filter:var(--g-blur-ctl)}
+
+/* ---------- fallbacks ---------- */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .nm-root{--g-tint-1:rgba(255,255,255,.9);--g-tint-2:rgba(255,255,255,.82);--g-tint-chrome:rgba(255,255,255,.94)}
+  .nm-btn-secondary,.nm-menu-btn,.nm-phc-btn,.ax-btn,.nm-sig{background:rgba(255,255,255,.94) !important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .nm-root{--g-tint-1:#FBF7F9;--g-tint-2:#F6EFF3;--g-tint-chrome:#FFFFFF;--g-tint-field:#FFFFFF;--nm-surface:#FBF7F9;--surface-hi:#FFFFFF}
+  .nm-root::before{display:none}
+  .nm-root *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  .nm-btn-secondary,.nm-menu-btn,.nm-phc-btn,.ax-btn,.nm-sig,.nm-chip,.nm-tag{background:#fff !important}
+}
+@media (prefers-contrast:more){
+  .nm-root{--g-edge:rgba(113,24,80,.45)}
+  .nm-card,.nm-tile,.nm-acc,.nm-field,.nm-btn-secondary{border-color:rgba(113,24,80,.5) !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .nm-btn,.nm-menu-btn,.nm-phc-btn,.ax-btn,a.nm-tile,a.nm-pr-card,a.nm-pr-feat,.nm-field{transition:none !important}
+  .nm-btn:hover,.nm-btn:active,a.nm-tile:hover,a.nm-pr-card:hover,.nm-menu-btn:active{transform:none !important}
+}
+
+/* ---------- signature: glass that reacts to light ---------- */
+/* 1. living ambient light (composited transform only) */
+@keyframes g-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2.5vmax,-1.5vmax,0) scale(1.05)}100%{transform:translate3d(-2vmax,1.5vmax,0) scale(1.02)}}
+.nm-root::before{animation:g-drift 38s ease-in-out infinite alternate;will-change:transform}
+/* 2. responsive glass header */
+.nm-nav,.nm-nav.nm-card-sm{transition:background-color 260ms var(--g-ease),box-shadow 260ms var(--g-ease)}
+.g-scrolled .nm-nav,.g-scrolled .nm-nav.nm-card-sm{background:rgba(255,255,255,.74) !important;box-shadow:var(--g-hi), 0 14px 38px -16px rgba(62,11,43,.42) !important}
+/* 3. pointer-tracked specular highlight (added by script on fine pointers only) */
+.g-has-spec{isolation:isolate}
+.g-spec{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(340px circle at var(--gx,50%) var(--gy,0%), rgba(255,255,255,.72), rgba(255,255,255,0) 62%);
+  transition:opacity 320ms var(--g-ease)}
+.g-has-spec:hover > .g-spec{opacity:1}
+:is(.nm-plum,.nm-onplum,.nm-mba-panel) .g-spec{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%), rgba(255,255,255,.16), rgba(255,255,255,0) 62%)}
+@media (prefers-reduced-motion:reduce){
+  .nm-root::before{animation:none}
+  .g-spec{display:none}
+}
+@media (prefers-reduced-transparency:reduce){.g-spec{display:none}}
