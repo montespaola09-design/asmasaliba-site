@@ -1,12 +1,12 @@
 
 /* ===================================================================
-   L-STYLE LAYER: light frosted glass, Bodoni display serif, Montserrat
+   L-STYLE LAYER: light frosted glass, Bodoni display serif, Poppins
    text, letter-spaced pill buttons, arched portrait with a turning ring.
    Colours stay Prevention plum (#711850 family). Sits on top of glass.
    =================================================================== */
 .nm-root{
-  --lc-serif:Montserrat,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --lc-sans:Montserrat,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --lc-serif:Poppins,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --lc-sans:Poppins,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --lc-ink:#2A0D20;
   --lc-body:#4B3A45;
   --lc-plum:#711850;
@@ -32,7 +32,7 @@
 /* ---------- type ---------- */
 .nm-root :where(button,input,textarea,select){font-family:inherit}
 .nm-root :is(.nm-btn,.nm-chip,.nm-chipf,.nm-tag){font-family:var(--lc-sans) !important}
-.nm-root [style*="Manrope"]{font-family:var(--lc-sans) !important}
+.nm-root [style*=Poppins]{font-family:var(--lc-sans) !important}
 .nm-root :is(h1,h2,h3,.nm-h1,.nm-h2,.nm-h3,.nm-num,.nm-card-num b,.nm-sig,.nm-giant-row,.nm-fw-title,.nm-fw-name,.nm-found-title,.nm-ya-photo figcaption,.nm-ya-txt b,.nm-pr-title,.nm-pr-quote,.nm-bkc-soon,.nm-lw-num,.nm-pc-name,.nm-pc-ticks li,.ax-cover h1,.ax-facts dd,.ax-h2,.ax-story-txt .ax-lead,.ax-story-side blockquote p,.ax-spk h3,.ax-gal figcaption span,.ax-cta h2),
 .nm-root [style*="--lc-serif"]{font-family:var(--lc-serif);font-size-adjust:.43 !important;font-weight:400;letter-spacing:-.01em}
 .nm-root :is(h1,h2,h3,.nm-h1,.nm-h2,.nm-h3,.nm-fw-title,.nm-fw-name,.nm-pr-title,.nm-pc-name,.nm-found-title,.ax-h2,.nm-sig,.nm-num,.nm-lw-num,.nm-bkc-soon,[style*="--lc-serif"]) :is(span,em,strong,a,b,i){font-family:inherit !important}
@@ -1113,7 +1113,7 @@ html body .nm-nav .nm-navlinks.is-open .nm-navlink[aria-current]{color:var(--lc-
 }
 
 /* ===== Toolbar menu with dropdowns (Beyond-style, plum) ===== */
-.nm-nav .nm-navlink,.nm-nav .nm-dd-btn{font-family:var(--lc-sans,Montserrat,system-ui,sans-serif) !important;font-size:14.5px !important;font-weight:500 !important;letter-spacing:0 !important;text-transform:none !important;color:#6E5867 !important;background:transparent;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px !important;border-radius:999px !important;position:relative;white-space:nowrap;box-shadow:none !important;transition:background-color .2s ease,color .2s ease}
+.nm-nav .nm-navlink,.nm-nav .nm-dd-btn{font-family:var(--lc-sans,Poppins,system-ui,sans-serif) !important;font-size:14.5px !important;font-weight:500 !important;letter-spacing:0 !important;text-transform:none !important;color:#6E5867 !important;background:transparent;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px !important;border-radius:999px !important;position:relative;white-space:nowrap;box-shadow:none !important;transition:background-color .2s ease,color .2s ease}
 .nm-nav .nm-navlink::after{display:none !important}
 .nm-nav .nm-navlink:hover,.nm-nav .nm-dd:hover>.nm-dd-btn,.nm-nav .nm-dd:focus-within>.nm-dd-btn,.nm-nav .nm-dd.is-open>.nm-dd-btn{color:var(--lc-ink,#2A0D20) !important;background:#F4E8F0 !important}
 .nm-nav .nm-navlink[aria-current]:not([aria-current="false"]):not([aria-current=""]){color:var(--lc-ink,#2A0D20) !important;background:transparent !important}
@@ -1130,7 +1130,7 @@ html body .nm-nav .nm-navlinks.is-open .nm-navlink[aria-current]{color:var(--lc-
 .nm-dd.is-closed>.nm-dd-panel{opacity:0 !important;visibility:hidden !important}
 .nm-dd-in{background:#fff;border:1px solid #EBDDE6;border-radius:24px;box-shadow:0 30px 60px -28px rgba(62,11,43,.45),0 2px 6px rgba(62,11,43,.05);padding:12px;min-width:320px;box-sizing:border-box}
 .nm-dd-item{display:block;padding:14px 18px;border-radius:16px;text-decoration:none !important;transition:background-color .18s ease}
-.nm-dd-item b{display:block;font-family:var(--lc-sans,Montserrat,sans-serif);font-size:16px;font-weight:600;color:var(--lc-ink,#2A0D20);line-height:1.3}
+.nm-dd-item b{display:block;font-family:var(--lc-sans,Poppins,sans-serif);font-size:16px;font-weight:600;color:var(--lc-ink,#2A0D20);line-height:1.3}
 .nm-dd-item span{display:block;margin-top:6px;font-size:14px;color:#7A6573;line-height:1.45}
 .nm-dd-item:hover,.nm-dd-item:focus-visible{background:#F8EFF4}
 .nm-dd-item:hover b{color:var(--lc-plum,#711850)}
@@ -1142,7 +1142,7 @@ html body .nm-nav .nm-navlinks.is-open .nm-navlink[aria-current]{color:var(--lc-
 .nm-dd-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .nm-dd-card{display:block;text-decoration:none !important;border-radius:18px;padding:0 0 6px}
 .nm-dd-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#F4E9F0;transition:transform .35s ease}
-.nm-dd-card b{display:block;margin:14px 4px 0;font-family:var(--lc-sans,Montserrat,sans-serif);font-size:16px;font-weight:600;color:var(--lc-ink,#2A0D20)}
+.nm-dd-card b{display:block;margin:14px 4px 0;font-family:var(--lc-sans,Poppins,sans-serif);font-size:16px;font-weight:600;color:var(--lc-ink,#2A0D20)}
 .nm-dd-card span{display:block;margin:6px 4px 0;font-size:13.5px;line-height:1.45;color:#7A6573}
 .nm-dd-card:hover img,.nm-dd-card:focus-visible img{transform:scale(1.03)}
 .nm-dd-card:hover b{color:var(--lc-plum,#711850)}
@@ -1596,7 +1596,7 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
   html body .hc .hc-ico svg{width:24px;height:24px}
   html body .hc .hc-badge-m{align-self:center;padding:5px 10px;border-radius:999px;background:var(--lc-plum,#711850);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
   html body .hc .hc-price-m{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-family:var(--lc-serif);font-size-adjust:.43;font-size:32px;line-height:1;color:var(--lc-plum,#711850);white-space:nowrap}
-  html body .hc .hc-price-m small{font-family:var(--lc-sans,Montserrat,sans-serif);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#76596B;margin-bottom:5px}
+  html body .hc .hc-price-m small{font-family:var(--lc-sans,Poppins,sans-serif);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#76596B;margin-bottom:5px}
   html body .hc .hc-name{font-size:26px}
   html body .hc .hc-foot{border-top:0;padding-top:6px}
   html body .hc .hc-foot .hc-price{display:none}
@@ -2089,3 +2089,4 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .lc-sg-cover.sh-cover{aspect-ratio:16/10 !important}
 /* PH3: keep faces in frame */
 .nm-root img[alt^="Dr. Asma Saliba, founder of Your Dr.A"]{object-position:50% 0 !important}
+.sh-img img,.sh-cover img,.nm-dd-card .sh-mini{object-position:50% 50% !important}
