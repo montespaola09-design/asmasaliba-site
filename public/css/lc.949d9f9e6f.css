@@ -2119,3 +2119,8 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .nm-found-list li a.fl-a:hover h4{color:var(--lc-plum,#711850)}
 @media (max-width:900px){.ex-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ex-grid{grid-template-columns:1fr}.pg-head{padding-top:28px}.pg-next-a{padding:20px}}
+/* MP2: method tabs are links; mobile cleanup */
+a.lc-meth-tab{text-decoration:none !important;color:inherit}
+@media (max-width:760px){html body .nm-root .nm-about-photo .nm-lw{display:none !important}}
+.lc-meth-tab.is-sel{background:#fff;border-color:rgba(113,24,80,.22);box-shadow:0 10px 26px -14px rgba(62,11,43,.35)}
+.lc-meth-tab.is-sel .lc-meth-ico{background:var(--lc-plum);color:#fff}

@@ -60,14 +60,14 @@
     var tabs=[].slice.call(w.querySelectorAll('.lc-meth-tab')), vis=document.querySelector('.lc-meth-vis'),
         nodes=vis?[].slice.call(vis.querySelectorAll('.lc-orb-node')):[];
     function sel(n,focus){
-      tabs.forEach(function(t,k){var on=k===n; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1;
+      tabs.forEach(function(t,k){var on=k===n; t.classList.toggle('is-sel',on);
         var p=document.getElementById(t.getAttribute('aria-controls')); if(p){ if(on) p.removeAttribute('hidden'); else p.setAttribute('hidden',''); }});
       var f=tabs[n].getAttribute('data-f'); if(vis) vis.setAttribute('data-focus',f);
       nodes.forEach(function(nd){ nd.classList.toggle('is-on',(' '+nd.getAttribute('data-f')+' ').indexOf(' '+f+' ')>-1); });
       if(focus) tabs[n].focus();
     }
     tabs.forEach(function(t,k){
-      t.addEventListener('click',function(){sel(k);});
+      t.addEventListener('mouseenter',function(){sel(k);}); t.addEventListener('focus',function(){sel(k);});
       t.addEventListener('keydown',function(e){var n=null; if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(k+1)%tabs.length; if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(k-1+tabs.length)%tabs.length; if(e.key==='Home') n=0; if(e.key==='End') n=tabs.length-1; if(n!==null){e.preventDefault(); sel(n,true);}});
     });
     sel(0);
