@@ -2013,3 +2013,50 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
   .lc-sg-cover.az-cover .az-grid img{aspect-ratio:3/4;height:auto}
   @media (hover:none){.az-link:active{transform:scale(.99)}}
 }
+
+/* ================= RX: course cards as pharmacist prescription labels ================= */
+.rx-1{--rx:#5A1541;--rx-soft:#F5E8EF}.rx-2{--rx:#8E4A72;--rx-soft:#F7ECF2}.rx-3{--rx:#93607F;--rx-soft:#F6EEF3}.rx-4{--rx:#2A0D20;--rx-soft:#F1E9EE}
+.rx-card{min-width:0;scroll-snap-align:start}
+.rx-link{position:relative;display:flex;flex-direction:column;height:100%;background:#fff;border-radius:10px;text-decoration:none !important;color:var(--lc-ink,#2A0D20);box-shadow:0 1px 0 #E9DFE5,0 18px 40px -30px rgba(42,13,32,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.rx-link:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 1px 0 #E9DFE5,0 28px 50px -30px rgba(42,13,32,.6)}
+.rx-top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--rx);color:#fff;border-radius:10px 10px 0 0}
+.rx-mark{font-size:22px;line-height:1;font-weight:500;color:#F3C9E0}
+.rx-top-t{flex:1;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.rx-ico{display:flex;color:#F3C9E0}
+.rx-body{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;flex:1;background:linear-gradient(var(--rx-soft),var(--rx-soft)) 0 0/100% 4px no-repeat}
+.nm-root .rx-name{font-size:21px;font-weight:600;line-height:1.15;letter-spacing:-.01em !important;color:var(--lc-ink,#2A0D20);padding-right:56px}
+.rx-line{font-size:13.5px;line-height:1.5;color:#5E4A57}
+.rx-dl{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:baseline;padding-top:9px;border-top:1px dashed #E2D3DC;font-size:13px;line-height:1.45;color:var(--lc-ink,#2A0D20)}
+.rx-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rx)}
+.rx-3 .rx-k{color:#7E4F6B}
+.rx-items{list-style:none;margin:-2px 0 0 94px;padding:0;display:flex;flex-direction:column;gap:3px}
+.rx-items li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.4;color:#5E4A57}
+.rx-items li::before{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--rx)}
+.rx-stamp{position:absolute;top:12px;right:12px;width:56px;height:56px;border-radius:50%;border:2px solid var(--rx);color:var(--rx);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;transform:rotate(-12deg);background:#fff}
+.rx-tear{position:relative;display:block;height:0;border-top:2px dashed #E2D3DC;margin:0 14px}
+.rx-tear::before,.rx-tear::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--rx-page,#F3EBEF)}
+.rx-tear::before{left:-23px}.rx-tear::after{right:-23px}
+.rx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 16px}
+.rx-by{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7A6573;line-height:1.5}
+.rx-by b{display:block;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--lc-ink,#2A0D20);font-weight:600}
+.rx-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rx);color:#fff;font-size:13.5px;font-weight:600;flex:none;transition:gap .25s ease}
+.rx-link:hover .rx-btn{gap:10px}
+/* courses page: label band on top of each card */
+.lc-sg-cover.rx-band{display:flex !important;align-items:center;gap:12px;aspect-ratio:auto !important;padding:18px 24px !important;background:var(--rx) !important;color:#fff;border-radius:28px 28px 0 0}
+.rx-band .rx-mark{font-size:30px}
+.rx-band .rx-top-t{font-size:12px}
+/* menu */
+.nm-dd-card .rx-mini{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:10px;background:var(--rx);color:#F3C9E0}
+.nm-dd-card .rx-mini .rx-mark{position:absolute;top:10px;left:12px;font-size:20px}
+@media (max-width:1100px){.nm-navlinks .nm-dd-card .rx-mini{display:none !important}}
+@media (max-width:760px){
+  .ld-crs-track{grid-auto-columns:84% !important}
+  .lc-sg-cover.rx-band{margin:-22px -20px 18px !important;padding:14px 18px !important}
+  @media (hover:none){.rx-link:active{transform:scale(.985)}}
+}
+@media (prefers-reduced-motion:reduce){.rx-link,.rx-btn{transition:none}.rx-link:hover{transform:none}}
+.rx-dl{grid-template-columns:1fr;gap:3px}
+.rx-items{margin:0}
+.rx-tear::before,.rx-tear::after{background:#F1EBEE}
+.rx-body > .rx-name,.rx-body > .rx-line{padding-right:58px}
+.nm-dd-card .rx-mini .rx-mark{color:#F3C9E0}
