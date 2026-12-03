@@ -182,3 +182,11 @@
     var m=document.querySelector('#contact textarea'); if(m&&ms){ m.value=ms; m.dispatchEvent(new Event('input',{bubbles:true})); } }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(go,50); }); else setTimeout(go,50);
 }catch(e){} })();
+
+/* nvLock: lock page scroll while the mobile menu is open; return focus on close */
+(function(){ function init(){ var t=document.querySelector('[data-menu-toggle]'); if(!t) return;
+  var y=0; new MutationObserver(function(){ var open=t.getAttribute('aria-expanded')==='true', h=document.documentElement;
+    if(open&&!h.classList.contains('nv-open')){ y=scrollY; h.classList.add('nv-open'); }
+    else if(!open&&h.classList.contains('nv-open')){ h.classList.remove('nv-open'); window.scrollTo(0,y); if(document.activeElement===document.body) t.focus({preventScroll:true}); } }).observe(t,{attributes:true,attributeFilter:['aria-expanded']});
+  window.addEventListener('popstate',function(){ if(t.getAttribute('aria-expanded')==='true') t.click(); });
+ } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); })();
