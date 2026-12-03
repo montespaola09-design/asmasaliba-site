@@ -2090,3 +2090,32 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 /* PH3: keep faces in frame */
 .nm-root img[alt^="Dr. Asma Saliba, founder of Your Dr.A"]{object-position:50% 0 !important}
 .sh-img img,.sh-cover img,.nm-dd-card .sh-mini{object-position:50% 50% !important}
+
+/* ================= MP: multi-page ================= */
+.hb [data-hb-tab]{text-decoration:none !important;cursor:pointer}
+.pg-head{padding:56px 0 8px}
+.pg-crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:#8A7382;margin-bottom:14px}
+.pg-crumb a{color:var(--lc-plum,#711850) !important;text-decoration:none !important;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nm-root .pg-title{margin:0;font-size:clamp(38px,5vw,64px);line-height:1.05;font-weight:600;letter-spacing:-.025em;color:var(--lc-ink,#2A0D20)}
+.pg-lead{margin:14px 0 0;max-width:620px;font-size:17px;line-height:1.6;color:#6A5562}
+.pg-next{padding:24px 0 72px}
+.pg-next-a{display:flex;align-items:center;gap:14px;padding:26px 30px;border-radius:24px;background:var(--lc-plum,#711850);color:#fff !important;text-decoration:none !important;transition:background-color .25s ease}
+.pg-next-a:hover{background:#3E0B2B}
+.pg-next-a span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.pg-next-a b{flex:1;font-size:clamp(22px,3vw,30px);font-weight:600}
+.ex-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex-card{position:relative;display:flex;flex-direction:column;height:100%;background:#fff;border-radius:22px;padding:10px;box-sizing:border-box;text-decoration:none !important;box-shadow:0 18px 40px -32px rgba(42,13,32,.5);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ex-card:hover{transform:translateY(-4px)}
+.ex-img{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#EFE6F3}
+.ex-img img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .6s ease}
+.ex-card:hover .ex-img img{transform:scale(1.04)}
+.ex-txt{display:flex;flex-direction:column;gap:4px;padding:14px 56px 8px 8px}
+.nm-root .ex-txt b{font-size:18px;font-weight:600;color:var(--lc-ink,#2A0D20)}
+.ex-txt span{font-size:13.5px;line-height:1.45;color:#6A5562}
+.ex-go{position:absolute;right:18px;bottom:20px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F4EAF0;color:var(--lc-plum,#711850);transition:background-color .2s ease,color .2s ease}
+.ex-card:hover .ex-go{background:var(--lc-plum,#711850);color:#fff}
+.nm-found-list li a.fl-a{display:flex;gap:16px;align-items:flex-start;text-decoration:none !important;color:inherit;border-radius:14px;transition:background-color .2s ease}
+.nm-found-list li a.fl-a:hover{background:#F8EFF4}
+.nm-found-list li a.fl-a:hover h4{color:var(--lc-plum,#711850)}
+@media (max-width:900px){.ex-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ex-grid{grid-template-columns:1fr}.pg-head{padding-top:28px}.pg-next-a{padding:20px}}
