@@ -1949,3 +1949,27 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .nm-root *,.nm-root *::before,.nm-root *::after{font-style:normal !important}
 .nm-root :is(h1,h2,h3,.nm-h1,.nm-h2,.nm-h3,.ld-h2,.la-title,.ax-h2){letter-spacing:-.025em !important}
 .nm-root :is(.ld-tag){font-size:19px !important;font-weight:600;letter-spacing:0;color:#A47A93}
+
+/* ================= CVA: course covers, name like a book ================= */
+.cvA{position:absolute;inset:0;display:flex;flex-direction:column;padding:7% 8%;box-sizing:border-box;color:#fff;container-type:inline-size;text-align:left}
+.cvA-1{background:#5A1541}.cvA-2{background:#8E4A72}.cvA-3{background:#9C6A89}.cvA-4{background:#2A0D20}
+.cvA-k{font-size:max(9px,3.6cqw);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);max-width:70%;line-height:1.5}
+.cvA-i{position:absolute;top:7%;right:8%;width:13cqw;height:13cqw;color:#F3C9E0}
+.cvA-n{margin-top:auto;font-size:11cqw;line-height:1.06;font-weight:600;letter-spacing:-.02em;color:#fff}
+.ld-crs-media .cvA-k{visibility:hidden}
+.ld-crs-media .cvA{transition:none}
+.lc-sg-cover .cvA{padding:6% 6.5%}
+.lc-sg-cover .cvA-n{font-size:8cqw}
+.lc-sg-cover .cvA-k{font-size:max(10px,2.6cqw)}
+.lc-sg-cover .cvA-i{width:9cqw;height:9cqw;top:6%;right:6.5%}
+.nm-dd-card .cvA{position:relative;display:flex;aspect-ratio:4/3;border-radius:16px;overflow:hidden;width:100%;height:auto}
+.nm-dd-card .cvA-k{display:none}
+.ld-cover.cvA{display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:flex-start !important;text-align:left !important}
+.nm-root .cvA .cvA-k{display:block;margin:0 !important;font-size:max(9px,3.6cqw) !important;font-weight:600 !important;letter-spacing:.14em !important;color:rgba(255,255,255,.82) !important;line-height:1.5 !important}
+.nm-root .cvA .cvA-n{display:block;margin:auto 0 0 !important;font-size:11cqw !important;line-height:1.06 !important;font-weight:600 !important;letter-spacing:-.02em !important;color:#fff !important;padding-right:16cqw}
+.nm-root .lc-sg-cover .cvA .cvA-n{font-size:8cqw !important}
+.nm-root .lc-sg-cover .cvA .cvA-k{font-size:max(10px,2.6cqw) !important}
+.ld-crs-media .cvA-i{top:auto;bottom:7%}
+.nm-dd-card .ld-cover.cvA{position:relative !important;inset:auto}
+.nm-root .nm-dd-card .cvA .cvA-k{display:none !important}
+.nm-root .nm-dd-card .cvA .cvA-n{font-size:10.5cqw !important}
