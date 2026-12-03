@@ -125,6 +125,16 @@
     root.addEventListener('focusin',function(){ paused=true; root.classList.add('is-paused'); clearTimeout(t); });
     root.addEventListener('focusout',function(){ paused=false; root.classList.remove('is-paused'); play(); });
     document.addEventListener('visibilitychange',function(){ if(document.hidden) clearTimeout(t); else play(); });
+    /* manual swipe / drag on the photos */
+    var area=slides[0]&&slides[0].parentElement, sx=null, sy=null, moved=false;
+    if(area){ area.style.touchAction='pan-y'; area.style.cursor='grab';
+      area.addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; moved=false; },{passive:true});
+      area.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+        if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ moved=true; show(i+(dx<0?1:-1)); play(); } },{passive:true});
+      area.addEventListener('pointercancel',function(){ sx=null; });
+      area.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+      area.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    }
     if(reduce) root.classList.add('is-paused');
     show(0); play();
   }
