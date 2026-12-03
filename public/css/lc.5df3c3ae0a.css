@@ -1546,3 +1546,107 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 .lc-teach ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .lc-teach li{padding:7px 12px;border-radius:999px;background:#F6EDF2;color:var(--lc-plum,#711850);font-size:13px;font-weight:600}
 @media (max-width:760px){.lc-teach{grid-template-columns:96px 1fr;gap:16px;padding:16px;align-items:start}.lc-teach img{border-radius:14px}.lc-teach h2{font-size:24px;margin-top:0}.lc-teach p{font-size:14.5px}.ct-photo img{aspect-ratio:16/9}}
+
+/* ================= Mobile pass 2 (≤760px only; desktop untouched) ================= */
+/* Mobile-only elements stay out of the desktop layout and the accessibility tree */
+.m2-only,.m2-ico{display:none !important}
+
+@media (max-width:760px){
+  /* ---- tokens ---- */
+  :root{
+    --m-gutter:18px; --m-r-lg:22px; --m-r-md:16px; --m-r-sm:12px;
+    --m-tint:#F6ECF2; --m-tint-line:#EBD9E4; --m-ease:cubic-bezier(.2,.8,.2,1);
+  }
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html body a,html body button,html body summary{-webkit-tap-highlight-color:transparent}
+  .m2-only{display:flex !important}
+  .m2-ico{display:inline-flex !important;align-items:center;justify-content:center;flex:none;color:var(--lc-plum,#711850);background:var(--m-tint);border:1px solid var(--m-tint-line);box-sizing:border-box}
+
+  /* ---- header: one row at every phone width ---- */
+  html body .nm-nav{column-gap:8px !important;padding-left:12px !important;padding-right:6px !important}
+  html body .nm-nav .nm-hdr-cta{margin-left:auto !important}
+
+  /* ---- small links get a 44px touch area without changing layout ---- */
+  html body .lc-topbar a,html body footer a[href*="beyond-studio"]{position:relative}
+  html body .lc-topbar a::after,html body footer a[href*="beyond-studio"]::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+  html body .nm-tile-main{min-height:44px;display:flex !important;align-items:center}
+  html body .lc-mba-btn{flex:none}
+  html body footer span[aria-hidden="true"][style*="margin: 0 6px"]{display:none}
+
+  /* ---- eyebrows: tighter tracking so short kickers stay on one line ---- */
+  html body .nm-eyebrow{letter-spacing:.16em !important}
+
+  /* ---- buttons: centred label + icon, balanced two-line wrap on the narrowest phones ---- */
+  html body .nm-btn{justify-content:center !important;gap:8px;text-align:center;line-height:1.25;text-wrap:balance;letter-spacing:.08em !important}
+  html body .nm-btn svg{flex:none}
+
+  /* ---- touch feedback: immediate, subtle, native-feeling ---- */
+  @media (hover:none){
+    html body .nm-btn,html body .lc-sg-btn,html body .lc-cp-btn,html body .hc-link,html body .nm-tile,html body .nm-dd-card,html body .nm-dd-item{transition:transform .18s var(--m-ease),background-color .2s ease,box-shadow .2s ease}
+    html body .nm-btn:active,html body .lc-sg-btn:active,html body .lc-cp-btn:active{transform:scale(.97)}
+    html body .hc-link:active,html body .nm-tile:active,html body .nm-dd-card:active,html body .nm-dd-item:active{transform:scale(.985)}
+  }
+
+  /* ===== Home: course bundles — icon, price inside the card, no product photos ===== */
+  html body .hc .hc-media{display:none !important}
+  html body .hc .hc-link{border-radius:var(--m-r-lg)}
+  html body .hc .hc-body{padding:18px 18px 18px;gap:10px}
+  html body .hc .hc-top{align-items:center;gap:10px;margin-bottom:4px}
+  html body .hc .hc-ico{width:48px;height:48px;border-radius:14px}
+  html body .hc .hc-ico svg{width:24px;height:24px}
+  html body .hc .hc-badge-m{align-self:center;padding:5px 10px;border-radius:999px;background:var(--lc-plum,#711850);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  html body .hc .hc-price-m{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-family:var(--lc-serif,'Cormorant Garamond',serif);font-size:32px;line-height:1;color:var(--lc-plum,#711850);white-space:nowrap}
+  html body .hc .hc-price-m small{font-family:var(--lc-sans,Montserrat,sans-serif);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#76596B;margin-bottom:5px}
+  html body .hc .hc-name{font-size:26px}
+  html body .hc .hc-foot{border-top:0;padding-top:6px}
+  html body .hc .hc-foot .hc-price{display:none}
+  html body .hc .hc-go{flex:1;justify-content:center;min-height:46px;border-radius:999px;background:var(--m-tint);border:1px solid var(--m-tint-line);font-size:13.5px}
+  html body .hc .is-first .hc-go{background:var(--lc-plum,#711850);border-color:var(--lc-plum,#711850);color:#fff}
+  html body .hc ul.hc-grid>li{flex-basis:82%}
+
+  /* ===== Menu: course entries use the same icons ===== */
+  html body .nm-navlinks .nm-dd-card img{display:none !important}
+  html body .nm-navlinks .nm-dd-ico{width:44px;height:44px;border-radius:12px}
+  html body .nm-navlinks .nm-dd-ico svg{width:22px;height:22px}
+  html body .nm-navlinks .nm-dd-card{min-height:52px}
+
+  /* ===== Course pages: the included set — icons + price inside the bundle ===== */
+  html body .lc-cp-prod .lc-cp-img{display:none !important}
+  html body .lc-cp-prod{grid-template-columns:56px 1fr !important;column-gap:14px !important;padding:14px !important}
+  html body .lc-cp-prod > .lc-cp-ico{grid-column:1 !important;grid-row:1 / span 5;width:56px;height:56px;border-radius:var(--m-r-md)}
+  html body .lc-cp-prod > .lc-cp-ico svg{width:26px;height:26px}
+  html body .lc-cp-setprice{justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:var(--m-r-md);background:#fff;border:1px solid var(--m-tint-line);font-size:14px;color:#6A5562}
+  html body .lc-cp-setprice b{font-family:var(--lc-serif,'Cormorant Garamond',serif);font-weight:500;font-size:30px;line-height:1;color:var(--lc-plum,#711850);margin-right:4px}
+  html body .lc-cp-setprice span:last-child{text-align:right;font-weight:600;color:var(--lc-ink,#2A0D20)}
+  html body .lc-cp-setprice span:first-child{white-space:nowrap}
+  html body .ax-spk > .ax-spk-body > h3{align-self:end}
+  html body .ax-spk > img{align-self:start}
+
+  /* ===== Courses page: teacher card — portrait beside the name, text full width ===== */
+  html body .lc-teach{display:grid !important;grid-template-columns:88px 1fr;column-gap:16px;align-items:center}
+  html body .lc-teach > img{grid-column:1;grid-row:1 / span 2;width:88px !important;height:110px !important;object-fit:cover;object-position:50% 15%;border-radius:var(--m-r-md);align-self:start}
+  html body .lc-teach > div{display:contents}
+  html body .lc-teach > div > .nm-eyebrow{grid-column:2;align-self:end;margin:0 0 4px !important}
+  html body .lc-teach > div > h2{grid-column:2;align-self:start;margin:0 !important}
+  html body .lc-teach > div > :not(.nm-eyebrow):not(h2){grid-column:1 / -1}
+  html body .lc-teach > div > p:not(.nm-eyebrow){margin-top:16px}
+
+  /* ===== Awareness: speakers — portrait beside the name, details full width ===== */
+  html body .ax-spk{display:grid !important;grid-template-columns:84px 1fr;column-gap:14px;align-items:center;padding:14px !important}
+  html body .ax-spk > img{grid-column:1;grid-row:1;width:84px !important;height:104px !important;object-fit:cover;object-position:50% 20%;border-radius:var(--m-r-sm);border:0 !important}
+  html body .ax-spk > .ax-spk-body{display:contents}
+  html body .ax-spk > .ax-spk-body > h3{grid-column:2;grid-row:1;margin:0 !important;padding:0 !important;border:0 !important}
+  html body .ax-spk > .ax-spk-body > ul{grid-column:1 / -1;margin-top:12px !important;padding-left:18px !important}
+  html body #ax-gal figcaption > span:first-child{display:none}
+  /* awareness cover: room to breathe, button clears the facts card that overlaps the cover */
+  html body .ax-cover-in{padding-top:22px !important;padding-bottom:64px !important}
+  html body .ax-cover .ax-chip{margin-bottom:16px !important}
+  html body .ax-cover .ax-kicker{margin-bottom:12px !important;line-height:1.5;text-shadow:0 1px 10px rgba(40,0,25,.55)}
+
+  /* ---- safe areas (notched phones, landscape) ---- */
+  html body footer{padding-bottom:max(0px,env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){
+  html body .nm-nav .nm-hdr-cta{padding-left:16px !important;padding-right:16px !important}
+  html body .hc .hc-price-m{font-size:28px}
+}
