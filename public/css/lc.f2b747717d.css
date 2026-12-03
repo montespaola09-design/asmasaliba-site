@@ -2087,3 +2087,5 @@ html body .lc-cp-buy a.lc-cp-btn,html body .lc-sg a.lc-sg-btn{box-sizing:border-
 
 .sh-img img,.sh-cover img,.nm-dd-card .sh-mini{object-position:50% 16%}
 .lc-sg-cover.sh-cover{aspect-ratio:16/10 !important}
+/* PH3: keep faces in frame */
+.nm-root img[alt^="Dr. Asma Saliba, founder of Your Dr.A"]{object-position:50% 0 !important}
