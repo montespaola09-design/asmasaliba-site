@@ -2266,9 +2266,9 @@ html body .hb-tab:focus-visible{outline:2px solid #fff;outline-offset:2px;border
 html body .hb-slide{opacity:1 !important;clip-path:inset(0 0 0 100%);transition:clip-path 0s linear .95s;z-index:0}
 html body .hb-slide.is-on{clip-path:inset(0 0 0 0);z-index:2;transition:clip-path .9s cubic-bezier(.65,0,.35,1)}
 html body .hb-slide img,html body .hb-slide.is-on img{transform:none !important;transition:none !important}
-html body .hb-media{background:#2A0D20}
+html body .hb-media{background:#711850}
 html body .hb-media::after{display:none}
-html body .hb-tabs{background:#2A0D20;padding:14px 22px 16px}
+html body .hb-tabs{background:#711850;padding:14px 22px 16px}
 html body .hb-tab{color:rgba(255,255,255,.7)}
 html body .hb-tab:focus{outline:none}
 html body .hb-tab:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
