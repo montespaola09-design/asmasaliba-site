@@ -2191,3 +2191,14 @@ a.lc-meth-tab{text-decoration:none !important;color:inherit}
 /* SVP */ .ld-svc-ph img[src*="white-suit"]{object-position:50% 18%}
 @media (max-width:900px){ html body .ld-svc-ph:has(img[src*="white-suit"]){aspect-ratio:4/5} html body .ld-svc-ph img[src*="white-suit"]{object-position:50% 10%} }
 
+
+/* NX: light Next card */
+html body .pg-next-a{background:#fff !important;color:#2A0F20 !important;border:1px solid #EADDE5;box-shadow:0 10px 30px -18px rgba(113,24,80,.35);padding:22px 22px 22px 30px;border-radius:24px;font-family:Poppins,system-ui,sans-serif;transition:border-color .25s ease,box-shadow .25s ease}
+html body .pg-next-a:hover{background:#fff !important;border-color:#D9BFD0;box-shadow:0 14px 34px -16px rgba(113,24,80,.45)}
+html body .pg-next-a span{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:#6E5867;opacity:1}
+html body .pg-next-a b{color:#711850;font-weight:600;font-family:Poppins,system-ui,sans-serif}
+html body .pg-next-a svg{flex:none;width:56px;height:56px;padding:19px;box-sizing:border-box;border-radius:16px;background:#F4E9F0;color:#711850;transition:background-color .25s ease,color .25s ease}
+html body .pg-next-a:hover svg{background:#711850;color:#fff}
+html body .pg-next-a:focus-visible{outline:2px solid #711850;outline-offset:3px}
+@media (max-width:560px){html body .pg-next-a{padding:16px 16px 16px 20px;gap:12px}html body .pg-next-a svg{width:48px;height:48px;padding:15px}}
+
