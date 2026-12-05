@@ -2275,3 +2275,7 @@ html body .hb-tab:focus-visible{outline:2px solid #fff;outline-offset:2px;border
 @media (max-width:760px){html body .hb-tabs{padding:10px 14px 12px}}
 @media (prefers-reduced-motion:reduce){html body .hb-slide,html body .hb-slide.is-on{transition:none}}
 
+
+/* PX5: five press cards, 3 + 2 */
+@media (min-width:1101px){html body .px-a .px-grid{grid-template-columns:repeat(6,1fr)}html body .px-a .px-grid>li{grid-column:span 2}html body .px-a .px-grid>li:nth-child(n+4){grid-column:span 3}}
+
